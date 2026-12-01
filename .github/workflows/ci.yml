@@ -11,7 +11,7 @@ permissions:
 jobs:
   install:
     name: install
-    runs-on: ryzen-linux-x64
+    runs-on: homelab-linux-x64
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +33,7 @@ jobs:
     # The Go provider plugin. It lives in its own module under provider/, so everything here runs
     # from there.
     name: go
-    runs-on: ryzen-linux-x64
+    runs-on: homelab-linux-x64
     defaults:
       run:
         working-directory: provider
@@ -97,7 +97,7 @@ jobs:
     name: CI
     needs: [install, go]
     if: always()
-    runs-on: ryzen-linux-x64
+    runs-on: homelab-linux-x64
     steps:
       - name: Check the jobs
         run: |
