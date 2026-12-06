@@ -35,6 +35,7 @@ type RenderCloudInitArgs struct {
 	NodeLabel     []string               `pulumi:"nodeLabel"`
 	NodeName      *string                `pulumi:"nodeName"`
 	NodeTaint     []string               `pulumi:"nodeTaint"`
+	Prune         *bool                  `pulumi:"prune"`
 	RequiresMount *string                `pulumi:"requiresMount"`
 	// The k3s role: server or agent. Use the corresponding resource inputs for that role.
 	Role        string   `pulumi:"role"`
@@ -52,12 +53,8 @@ type RenderCloudInitResult struct {
 }
 
 func RenderCloudInitOutput(ctx *pulumi.Context, args RenderCloudInitOutputArgs, opts ...pulumi.InvokeOption) RenderCloudInitResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (RenderCloudInitResultOutput, error) {
-			args := v.(RenderCloudInitArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("homelab-k3s:index:renderCloudInit", args, RenderCloudInitResultOutput{}, options).(RenderCloudInitResultOutput), nil
-		}).(RenderCloudInitResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("homelab-k3s:index:renderCloudInit", args, RenderCloudInitResultOutput{}, options).(RenderCloudInitResultOutput)
 }
 
 type RenderCloudInitOutputArgs struct {
@@ -73,6 +70,7 @@ type RenderCloudInitOutputArgs struct {
 	NodeLabel     pulumi.StringArrayInput `pulumi:"nodeLabel"`
 	NodeName      pulumi.StringPtrInput   `pulumi:"nodeName"`
 	NodeTaint     pulumi.StringArrayInput `pulumi:"nodeTaint"`
+	Prune         pulumi.BoolPtrInput     `pulumi:"prune"`
 	RequiresMount pulumi.StringPtrInput   `pulumi:"requiresMount"`
 	// The k3s role: server or agent. Use the corresponding resource inputs for that role.
 	Role        pulumi.StringInput      `pulumi:"role"`

@@ -63,3 +63,4 @@ export declare const sudoPassword: string | undefined;
  * User to connect as. Required.
  */
 export declare const user: string | undefined;
+//# sourceMappingURL=vars.d.ts.map

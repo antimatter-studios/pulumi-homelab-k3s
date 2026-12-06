@@ -21,6 +21,7 @@ export function renderCloudInit(args: RenderCloudInitArgs, opts?: pulumi.InvokeO
         "nodeLabel": args.nodeLabel,
         "nodeName": args.nodeName,
         "nodeTaint": args.nodeTaint,
+        "prune": args.prune,
         "requiresMount": args.requiresMount,
         "role": args.role,
         "server": args.server,
@@ -47,6 +48,7 @@ export interface RenderCloudInitArgs {
     nodeLabel?: string[];
     nodeName?: string;
     nodeTaint?: string[];
+    prune?: boolean;
     requiresMount?: string;
     /**
      * The k3s role: server or agent. Use the corresponding resource inputs for that role.
@@ -83,6 +85,7 @@ export function renderCloudInitOutput(args: RenderCloudInitOutputArgs, opts?: pu
         "nodeLabel": args.nodeLabel,
         "nodeName": args.nodeName,
         "nodeTaint": args.nodeTaint,
+        "prune": args.prune,
         "requiresMount": args.requiresMount,
         "role": args.role,
         "server": args.server,
@@ -95,30 +98,31 @@ export function renderCloudInitOutput(args: RenderCloudInitOutputArgs, opts?: pu
 }
 
 export interface RenderCloudInitOutputArgs {
-    binary?: pulumi.Input<string>;
+    binary?: pulumi.Input<string | undefined>;
     /**
      * SHA-256 checksums keyed by release artifact, as in K3sBinary.
      */
     checksums: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
-    clusterInit?: pulumi.Input<boolean>;
-    dataDir?: pulumi.Input<string>;
-    disable?: pulumi.Input<pulumi.Input<string>[]>;
-    enabled?: pulumi.Input<boolean>;
-    extra?: pulumi.Input<{[key: string]: any}>;
-    kubeletArg?: pulumi.Input<pulumi.Input<string>[]>;
-    nodeLabel?: pulumi.Input<pulumi.Input<string>[]>;
-    nodeName?: pulumi.Input<string>;
-    nodeTaint?: pulumi.Input<pulumi.Input<string>[]>;
-    requiresMount?: pulumi.Input<string>;
+    clusterInit?: pulumi.Input<boolean | undefined>;
+    dataDir?: pulumi.Input<string | undefined>;
+    disable?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    extra?: pulumi.Input<{[key: string]: any} | undefined>;
+    kubeletArg?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    nodeLabel?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    nodeName?: pulumi.Input<string | undefined>;
+    nodeTaint?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    prune?: pulumi.Input<boolean | undefined>;
+    requiresMount?: pulumi.Input<string | undefined>;
     /**
      * The k3s role: server or agent. Use the corresponding resource inputs for that role.
      */
     role: pulumi.Input<string>;
-    server?: pulumi.Input<string>;
-    snapshotter?: pulumi.Input<string>;
-    started?: pulumi.Input<boolean>;
-    tlsSan?: pulumi.Input<pulumi.Input<string>[]>;
-    token?: pulumi.Input<string>;
+    server?: pulumi.Input<string | undefined>;
+    snapshotter?: pulumi.Input<string | undefined>;
+    started?: pulumi.Input<boolean | undefined>;
+    tlsSan?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    token?: pulumi.Input<string | undefined>;
     /**
      * The pinned k3s release tag, as in K3sBinary.
      */

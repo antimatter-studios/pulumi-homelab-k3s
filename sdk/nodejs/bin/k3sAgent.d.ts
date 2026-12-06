@@ -13,6 +13,13 @@ export declare class K3sAgent extends pulumi.CustomResource {
      */
     static get(name: string, id: pulumi.Input<pulumi.ID>, opts?: pulumi.CustomResourceOptions): K3sAgent;
     /**
+     * Check whether an existing K3sAgent resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean>;
+    /**
      * Returns true if the given object is an instance of K3sAgent.  This is designed to work even
      * when multiple copies of the Pulumi SDK have been loaded into the same process.
      */
@@ -20,6 +27,7 @@ export declare class K3sAgent extends pulumi.CustomResource {
     readonly config: pulumi.Output<string>;
     readonly configMode: pulumi.Output<string>;
     readonly enabled: pulumi.Output<boolean>;
+    readonly prune: pulumi.Output<boolean | undefined>;
     readonly started: pulumi.Output<boolean>;
     readonly unit: pulumi.Output<string>;
     readonly unitMode: pulumi.Output<string>;
@@ -37,19 +45,21 @@ export declare class K3sAgent extends pulumi.CustomResource {
  * The set of arguments for constructing a K3sAgent resource.
  */
 export interface K3sAgentArgs {
-    binary?: pulumi.Input<string>;
-    dataDir?: pulumi.Input<string>;
-    enabled?: pulumi.Input<boolean>;
+    binary?: pulumi.Input<string | undefined>;
+    dataDir?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
     extra?: pulumi.Input<{
         [key: string]: any;
-    }>;
-    kubeletArg?: pulumi.Input<pulumi.Input<string>[]>;
-    nodeLabel?: pulumi.Input<pulumi.Input<string>[]>;
-    nodeName?: pulumi.Input<string>;
-    nodeTaint?: pulumi.Input<pulumi.Input<string>[]>;
-    requiresMount?: pulumi.Input<string>;
+    } | undefined>;
+    kubeletArg?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    nodeLabel?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    nodeName?: pulumi.Input<string | undefined>;
+    nodeTaint?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    prune?: pulumi.Input<boolean | undefined>;
+    requiresMount?: pulumi.Input<string | undefined>;
     server: pulumi.Input<string>;
-    snapshotter?: pulumi.Input<string>;
-    started?: pulumi.Input<boolean>;
+    snapshotter?: pulumi.Input<string | undefined>;
+    started?: pulumi.Input<boolean | undefined>;
     token: pulumi.Input<string>;
 }
+//# sourceMappingURL=k3sAgent.d.ts.map

@@ -43,3 +43,4 @@ export declare const renderCloudInitOutput: typeof import("./renderCloudInit").r
 import * as config from "./config";
 import * as types from "./types";
 export { config, types, };
+//# sourceMappingURL=index.d.ts.map

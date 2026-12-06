@@ -69,6 +69,12 @@ func (NodeTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*nodeTokenState)(nil)).Elem()
 }
 
+// NodeTokenExists checks whether an existing NodeToken resource with the given ID exists.
+func NodeTokenExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NodeTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("homelab-k3s:index:NodeToken", id, state, "", opts...)
+}
+
 type nodeTokenArgs struct {
 	DataDir      *string  `pulumi:"dataDir"`
 	ReadySeconds *float64 `pulumi:"readySeconds"`

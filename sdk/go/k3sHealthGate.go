@@ -92,6 +92,12 @@ func (K3sHealthGateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*k3sHealthGateState)(nil)).Elem()
 }
 
+// K3sHealthGateExists checks whether an existing K3sHealthGate resource with the given ID exists.
+func K3sHealthGateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *K3sHealthGateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("homelab-k3s:index:K3sHealthGate", id, state, "", opts...)
+}
+
 type k3sHealthGateArgs struct {
 	// k3s data directory on the provider host. Defaults to /var/lib/rancher/k3s.
 	EtcdDataDir *string `pulumi:"etcdDataDir"`

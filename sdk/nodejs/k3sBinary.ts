@@ -20,6 +20,16 @@ export class K3sBinary extends pulumi.CustomResource {
         return new K3sBinary(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing K3sBinary resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("homelab-k3s:index:K3sBinary", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'homelab-k3s:index:K3sBinary';
 
@@ -34,11 +44,11 @@ export class K3sBinary extends pulumi.CustomResource {
         return obj['__pulumiType'] === K3sBinary.__pulumiType;
     }
 
-    public /*out*/ readonly artifact!: pulumi.Output<string | undefined>;
-    public readonly checksums!: pulumi.Output<{[key: string]: string} | undefined>;
-    public readonly path!: pulumi.Output<string>;
-    public readonly restartUnit!: pulumi.Output<string | undefined>;
-    public readonly version!: pulumi.Output<string>;
+    declare public /*out*/ readonly artifact: pulumi.Output<string | undefined>;
+    declare public readonly checksums: pulumi.Output<{[key: string]: string} | undefined>;
+    declare public readonly path: pulumi.Output<string>;
+    declare public readonly restartUnit: pulumi.Output<string | undefined>;
+    declare public readonly version: pulumi.Output<string>;
 
     /**
      * Create a K3sBinary resource with the given unique name, arguments, and options.
@@ -51,16 +61,16 @@ export class K3sBinary extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
-            if ((!args || args.checksums === undefined) && !opts.urn) {
+            if (args?.checksums === undefined && !opts.urn) {
                 throw new Error("Missing required property 'checksums'");
             }
-            if ((!args || args.version === undefined) && !opts.urn) {
+            if (args?.version === undefined && !opts.urn) {
                 throw new Error("Missing required property 'version'");
             }
-            resourceInputs["checksums"] = args ? args.checksums : undefined;
-            resourceInputs["path"] = args ? args.path : undefined;
-            resourceInputs["restartUnit"] = args ? args.restartUnit : undefined;
-            resourceInputs["version"] = args ? args.version : undefined;
+            resourceInputs["checksums"] = args?.checksums;
+            resourceInputs["path"] = args?.path;
+            resourceInputs["restartUnit"] = args?.restartUnit;
+            resourceInputs["version"] = args?.version;
             resourceInputs["artifact"] = undefined /*out*/;
         } else {
             resourceInputs["artifact"] = undefined /*out*/;
@@ -81,10 +91,10 @@ export class K3sBinary extends pulumi.CustomResource {
  */
 export interface K3sBinaryArgs {
     checksums: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
-    path?: pulumi.Input<string>;
+    path?: pulumi.Input<string | undefined>;
     /**
      * For a rolling upgrade on an existing node, explicitly restart k3s or k3s-agent, even when the unit is inactive after a failed attempt.
      */
-    restartUnit?: pulumi.Input<string>;
+    restartUnit?: pulumi.Input<string | undefined>;
     version: pulumi.Input<string>;
 }

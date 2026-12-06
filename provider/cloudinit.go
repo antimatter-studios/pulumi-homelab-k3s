@@ -84,10 +84,10 @@ func cloudInit(args RenderCloudInitArgs) (string, error) {
 	}
 	data, err := yaml.Marshal(cloudConfig{
 		Packages: []string{"curl"},
-		WriteFiles: []cloudInitFile{
+		WriteFiles: append([]cloudInitFile{
 			{Path: configPath, Owner: "root:root", Permissions: *state.ConfigMode, Content: *state.Config},
 			{Path: unitPath(id), Owner: "root:root", Permissions: *state.UnitMode, Content: *state.Unit},
-		},
+		}, pruneFiles(args, state)...),
 		RunCmd: [][]string{{"sh", "-ec", command}},
 	})
 	if err != nil {
@@ -121,4 +121,15 @@ func cloudInitBinaryCommand(path, version string, checksums map[string]string) (
 		"      *) echo 'No k3s release artifact for this architecture' >&2; exit 1 ;;\n    esac ;;\nesac\n" +
 		`case "$artifact" in` + "\n" + installs.String() +
 		`  *) echo "No checksum for k3s artifact $artifact" >&2; exit 1 ;;` + "\nesac", nil
+}
+
+// pruneFiles are the cloud-init files for the optional prune timer, and none when it is off.
+func pruneFiles(args RenderCloudInitArgs, state NodeState) []cloudInitFile {
+	if !*state.Prune {
+		return nil
+	}
+	return []cloudInitFile{
+		{Path: pruneServicePath, Owner: "root:root", Permissions: "0644", Content: renderPruneService(valueOr(args.Binary, defaultBinary))},
+		{Path: pruneTimerPath, Owner: "root:root", Permissions: "0644", Content: renderPruneTimer()},
+	}
 }

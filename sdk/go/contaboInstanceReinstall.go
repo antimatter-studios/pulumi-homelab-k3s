@@ -127,6 +127,12 @@ func (ContaboInstanceReinstallState) ElementType() reflect.Type {
 	return reflect.TypeOf((*contaboInstanceReinstallState)(nil)).Elem()
 }
 
+// ContaboInstanceReinstallExists checks whether an existing ContaboInstanceReinstall resource with the given ID exists.
+func ContaboInstanceReinstallExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ContaboInstanceReinstallState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("homelab-k3s:index:ContaboInstanceReinstall", id, state, "", opts...)
+}
+
 type contaboInstanceReinstallArgs struct {
 	ClientId             string   `pulumi:"clientId"`
 	ClientSecret         string   `pulumi:"clientSecret"`

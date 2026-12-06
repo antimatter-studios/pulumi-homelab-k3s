@@ -19,6 +19,7 @@ type K3sAgent struct {
 	Config     pulumi.StringOutput  `pulumi:"config"`
 	ConfigMode pulumi.StringOutput  `pulumi:"configMode"`
 	Enabled    pulumi.BoolOutput    `pulumi:"enabled"`
+	Prune      pulumi.BoolPtrOutput `pulumi:"prune"`
 	Started    pulumi.BoolOutput    `pulumi:"started"`
 	Unit       pulumi.StringOutput  `pulumi:"unit"`
 	UnitMode   pulumi.StringOutput  `pulumi:"unitMode"`
@@ -83,6 +84,12 @@ func (K3sAgentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*k3sAgentState)(nil)).Elem()
 }
 
+// K3sAgentExists checks whether an existing K3sAgent resource with the given ID exists.
+func K3sAgentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *K3sAgentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("homelab-k3s:index:K3sAgent", id, state, "", opts...)
+}
+
 type k3sAgentArgs struct {
 	Binary        *string                `pulumi:"binary"`
 	DataDir       *string                `pulumi:"dataDir"`
@@ -92,6 +99,7 @@ type k3sAgentArgs struct {
 	NodeLabel     []string               `pulumi:"nodeLabel"`
 	NodeName      *string                `pulumi:"nodeName"`
 	NodeTaint     []string               `pulumi:"nodeTaint"`
+	Prune         *bool                  `pulumi:"prune"`
 	RequiresMount *string                `pulumi:"requiresMount"`
 	Server        string                 `pulumi:"server"`
 	Snapshotter   *string                `pulumi:"snapshotter"`
@@ -109,6 +117,7 @@ type K3sAgentArgs struct {
 	NodeLabel     pulumi.StringArrayInput
 	NodeName      pulumi.StringPtrInput
 	NodeTaint     pulumi.StringArrayInput
+	Prune         pulumi.BoolPtrInput
 	RequiresMount pulumi.StringPtrInput
 	Server        pulumi.StringInput
 	Snapshotter   pulumi.StringPtrInput
@@ -163,6 +172,10 @@ func (o K3sAgentOutput) ConfigMode() pulumi.StringOutput {
 
 func (o K3sAgentOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *K3sAgent) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+func (o K3sAgentOutput) Prune() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *K3sAgent) pulumi.BoolPtrOutput { return v.Prune }).(pulumi.BoolPtrOutput)
 }
 
 func (o K3sAgentOutput) Started() pulumi.BoolOutput {

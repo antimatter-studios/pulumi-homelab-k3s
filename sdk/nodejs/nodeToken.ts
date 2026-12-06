@@ -20,6 +20,16 @@ export class NodeToken extends pulumi.CustomResource {
         return new NodeToken(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing NodeToken resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("homelab-k3s:index:NodeToken", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'homelab-k3s:index:NodeToken';
 
@@ -34,9 +44,9 @@ export class NodeToken extends pulumi.CustomResource {
         return obj['__pulumiType'] === NodeToken.__pulumiType;
     }
 
-    public readonly dataDir!: pulumi.Output<string | undefined>;
-    public readonly readySeconds!: pulumi.Output<number | undefined>;
-    public /*out*/ readonly token!: pulumi.Output<string>;
+    declare public readonly dataDir: pulumi.Output<string | undefined>;
+    declare public readonly readySeconds: pulumi.Output<number | undefined>;
+    declare public /*out*/ readonly token: pulumi.Output<string>;
 
     /**
      * Create a NodeToken resource with the given unique name, arguments, and options.
@@ -49,8 +59,8 @@ export class NodeToken extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
-            resourceInputs["dataDir"] = args ? args.dataDir : undefined;
-            resourceInputs["readySeconds"] = args ? args.readySeconds : undefined;
+            resourceInputs["dataDir"] = args?.dataDir;
+            resourceInputs["readySeconds"] = args?.readySeconds;
             resourceInputs["token"] = undefined /*out*/;
         } else {
             resourceInputs["dataDir"] = undefined /*out*/;
@@ -70,6 +80,6 @@ export class NodeToken extends pulumi.CustomResource {
  * The set of arguments for constructing a NodeToken resource.
  */
 export interface NodeTokenArgs {
-    dataDir?: pulumi.Input<string>;
-    readySeconds?: pulumi.Input<number>;
+    dataDir?: pulumi.Input<string | undefined>;
+    readySeconds?: pulumi.Input<number | undefined>;
 }

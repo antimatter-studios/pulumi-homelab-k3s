@@ -13,6 +13,13 @@ export declare class CordonAndDrainBarrier extends pulumi.CustomResource {
      */
     static get(name: string, id: pulumi.Input<pulumi.ID>, opts?: pulumi.CustomResourceOptions): CordonAndDrainBarrier;
     /**
+     * Check whether an existing CordonAndDrainBarrier resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean>;
+    /**
      * Returns true if the given object is an instance of CordonAndDrainBarrier.  This is designed to work even
      * when multiple copies of the Pulumi SDK have been loaded into the same process.
      */
@@ -38,5 +45,6 @@ export interface CordonAndDrainBarrierArgs {
     kubeconfig: pulumi.Input<string>;
     nodeName: pulumi.Input<string>;
     reinstallToken: pulumi.Input<string>;
-    timeoutSeconds?: pulumi.Input<number>;
+    timeoutSeconds?: pulumi.Input<number | undefined>;
 }
+//# sourceMappingURL=cordonAndDrainBarrier.d.ts.map

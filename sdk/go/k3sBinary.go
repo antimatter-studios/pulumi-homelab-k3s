@@ -74,6 +74,12 @@ func (K3sBinaryState) ElementType() reflect.Type {
 	return reflect.TypeOf((*k3sBinaryState)(nil)).Elem()
 }
 
+// K3sBinaryExists checks whether an existing K3sBinary resource with the given ID exists.
+func K3sBinaryExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *K3sBinaryState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("homelab-k3s:index:K3sBinary", id, state, "", opts...)
+}
+
 type k3sBinaryArgs struct {
 	Checksums map[string]string `pulumi:"checksums"`
 	Path      *string           `pulumi:"path"`

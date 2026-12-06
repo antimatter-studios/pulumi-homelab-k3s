@@ -18,6 +18,7 @@ type K3sServer struct {
 	Config     pulumi.StringOutput  `pulumi:"config"`
 	ConfigMode pulumi.StringOutput  `pulumi:"configMode"`
 	Enabled    pulumi.BoolOutput    `pulumi:"enabled"`
+	Prune      pulumi.BoolPtrOutput `pulumi:"prune"`
 	Started    pulumi.BoolOutput    `pulumi:"started"`
 	Unit       pulumi.StringOutput  `pulumi:"unit"`
 	UnitMode   pulumi.StringOutput  `pulumi:"unitMode"`
@@ -76,6 +77,12 @@ func (K3sServerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*k3sServerState)(nil)).Elem()
 }
 
+// K3sServerExists checks whether an existing K3sServer resource with the given ID exists.
+func K3sServerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *K3sServerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("homelab-k3s:index:K3sServer", id, state, "", opts...)
+}
+
 type k3sServerArgs struct {
 	Binary        *string                `pulumi:"binary"`
 	ClusterInit   *bool                  `pulumi:"clusterInit"`
@@ -87,6 +94,7 @@ type k3sServerArgs struct {
 	NodeLabel     []string               `pulumi:"nodeLabel"`
 	NodeName      *string                `pulumi:"nodeName"`
 	NodeTaint     []string               `pulumi:"nodeTaint"`
+	Prune         *bool                  `pulumi:"prune"`
 	RequiresMount *string                `pulumi:"requiresMount"`
 	Server        *string                `pulumi:"server"`
 	Snapshotter   *string                `pulumi:"snapshotter"`
@@ -107,6 +115,7 @@ type K3sServerArgs struct {
 	NodeLabel     pulumi.StringArrayInput
 	NodeName      pulumi.StringPtrInput
 	NodeTaint     pulumi.StringArrayInput
+	Prune         pulumi.BoolPtrInput
 	RequiresMount pulumi.StringPtrInput
 	Server        pulumi.StringPtrInput
 	Snapshotter   pulumi.StringPtrInput
@@ -162,6 +171,10 @@ func (o K3sServerOutput) ConfigMode() pulumi.StringOutput {
 
 func (o K3sServerOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *K3sServer) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+func (o K3sServerOutput) Prune() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *K3sServer) pulumi.BoolPtrOutput { return v.Prune }).(pulumi.BoolPtrOutput)
 }
 
 func (o K3sServerOutput) Started() pulumi.BoolOutput {

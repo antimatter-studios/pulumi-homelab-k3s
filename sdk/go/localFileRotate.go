@@ -69,6 +69,12 @@ func (LocalFileRotateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*localFileRotateState)(nil)).Elem()
 }
 
+// LocalFileRotateExists checks whether an existing LocalFileRotate resource with the given ID exists.
+func LocalFileRotateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LocalFileRotateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("homelab-k3s:index:LocalFileRotate", id, state, "", opts...)
+}
+
 type localFileRotateArgs struct {
 	Path string `pulumi:"path"`
 }
