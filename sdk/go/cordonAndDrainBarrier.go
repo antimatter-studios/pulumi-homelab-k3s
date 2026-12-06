@@ -77,6 +77,12 @@ func (CordonAndDrainBarrierState) ElementType() reflect.Type {
 	return reflect.TypeOf((*cordonAndDrainBarrierState)(nil)).Elem()
 }
 
+// CordonAndDrainBarrierExists checks whether an existing CordonAndDrainBarrier resource with the given ID exists.
+func CordonAndDrainBarrierExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CordonAndDrainBarrierState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("homelab-k3s:index:CordonAndDrainBarrier", id, state, "", opts...)
+}
+
 type cordonAndDrainBarrierArgs struct {
 	Kubeconfig     string   `pulumi:"kubeconfig"`
 	NodeName       string   `pulumi:"nodeName"`

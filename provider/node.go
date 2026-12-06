@@ -40,6 +40,9 @@ type NodeArgs struct {
 	Binary        *string        `pulumi:"binary,optional"`
 	Enabled       *bool          `pulumi:"enabled,optional"`
 	Started       *bool          `pulumi:"started,optional"`
+	// Prune runs a daily `k3s crictl rmi --prune` timer. Off by default: it deletes the images
+	// no container uses, which is right only where the next pod can pull its image again.
+	Prune *bool `pulumi:"prune,optional"`
 }
 
 type K3sServerArgs struct {
@@ -64,6 +67,7 @@ type NodeState struct {
 	UnitMode   *string `pulumi:"unitMode"`
 	Enabled    *bool   `pulumi:"enabled"`
 	Started    *bool   `pulumi:"started"`
+	Prune      *bool   `pulumi:"prune,optional"`
 	Written    *bool   `pulumi:"written,optional"`
 }
 
@@ -195,6 +199,44 @@ WantedBy=multi-user.target
 `, role, mountLines, binary, role)
 }
 
+// The image prune service: `k3s crictl rmi --prune` removes the images no container uses.
+//
+// Not the kubelet's image GC: that is a percentage of the image filesystem, which here is the same
+// array as the media, so it either never runs or churns trying to reach a share of it. This removes
+// exactly the unused images and nothing a running pod has.
+func renderPruneService(binary string) string {
+	return fmt.Sprintf(`[Unit]
+Description=Prune unused k3s container images
+After=k3s.service
+Requires=k3s.service
+
+[Service]
+Type=oneshot
+ExecStart=%s crictl rmi --prune
+`, binary)
+}
+
+// The timer that runs the prune service daily, and catches up after a missed boot.
+func renderPruneTimer() string {
+	return `[Unit]
+Description=Prune unused k3s container images daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=1h
+
+[Install]
+WantedBy=timers.target
+`
+}
+
+const (
+	pruneServicePath = "/etc/systemd/system/k3s-image-prune.service"
+	pruneTimerPath   = "/etc/systemd/system/k3s-image-prune.timer"
+	pruneTimer       = "k3s-image-prune.timer"
+)
+
 func configFor(role string, args K3sServerArgs) (string, error) {
 	server := args.Server
 	var clusterInit any
@@ -245,8 +287,9 @@ func wantedNode(role string, args K3sServerArgs) (NodeState, error) {
 		return NodeState{}, err
 	}
 	unit := renderUnit(role, valueOr(args.Binary, defaultBinary), valueOr(args.RequiresMount, valueOr(args.DataDir, "")))
+	prune := valueOr(args.Prune, false)
 	return NodeState{
-		Config: &config, Unit: &unit, ConfigMode: ptr(configMode), UnitMode: ptr(unitMode),
+		Config: &config, Unit: &unit, ConfigMode: ptr(configMode), UnitMode: ptr(unitMode), Prune: &prune,
 		Enabled: ptr(valueOr(args.Enabled, true)), Started: ptr(valueOr(args.Started, true)),
 		Written: ptr(true),
 	}, nil
@@ -267,10 +310,15 @@ func configureNodeService(id string, state NodeState) string {
 		start = "restart"
 	}
 	unit := shell.Quote(id)
-	return "systemctl daemon-reload && systemctl " + enable + " " + unit + " && systemctl " + start + " " + unit
+	commanded := "systemctl daemon-reload && systemctl " + enable + " " + unit + " && systemctl " + start + " " + unit
+	if *state.Prune {
+		commanded += " && systemctl " + enable + " " + pruneTimer + " && " +
+			"systemctl " + map[bool]string{true: "start", false: "stop"}[*state.Started] + " " + pruneTimer
+	}
+	return commanded
 }
 
-func applyNode(ctx context.Context, t *target, id string, state NodeState, requiresMount *string) error {
+func applyNode(ctx context.Context, t *target, id string, state NodeState, requiresMount *string, binary string) error {
 	if mount := valueOr(requiresMount, ""); mount != "" {
 		mounted, err := t.ask(ctx, true, checks.MountedAt(mount))
 		if err != nil {
@@ -285,9 +333,18 @@ func applyNode(ctx context.Context, t *target, id string, state NodeState, requi
 	}
 	file := unitPath(id)
 	q := shell.Quote
+	pruneFiles := ""
+	if *state.Prune {
+		pruneFiles = heredoc(pruneServicePath, renderPruneService(binary)) + "chmod 0644 " + q(pruneServicePath) + " && " +
+			heredoc(pruneTimerPath, renderPruneTimer()) + "chmod 0644 " + q(pruneTimerPath) + " && "
+	} else {
+		// The update path: a node that had the timer before loses it here, as the files go.
+		pruneFiles = "systemctl disable --now " + pruneTimer + " 2>/dev/null || true; " +
+			"rm -f " + q(pruneServicePath) + " " + q(pruneTimerPath) + " && "
+	}
 	_, err := t.must(ctx, true, "mkdir -p "+q(configDir)+" && "+heredoc(configPath, *state.Config)+"\n"+
 		"chmod "+*state.ConfigMode+" "+q(configPath)+" && "+heredoc(file, *state.Unit)+"\n"+
-		"chmod "+*state.UnitMode+" "+q(file)+" && "+configureNodeService(id, state))
+		"chmod "+*state.UnitMode+" "+q(file)+" && "+pruneFiles+configureNodeService(id, state))
 	return err
 }
 
@@ -391,7 +448,7 @@ func writeNode(ctx context.Context, id, role string, args K3sServerArgs) (NodeSt
 	if err != nil {
 		return NodeState{}, err
 	}
-	return state, applyNode(ctx, t, id, state, args.RequiresMount)
+	return state, applyNode(ctx, t, id, state, args.RequiresMount, valueOr(args.Binary, defaultBinary))
 }
 
 func (nodeResource[I]) Update(ctx context.Context, req infer.UpdateRequest[I, NodeState]) (infer.UpdateResponse[NodeState], error) {
@@ -415,7 +472,8 @@ func (nodeResource[I]) Diff(ctx context.Context, req infer.DiffRequest[I, NodeSt
 	old := req.State
 	changes := differs(old.Config, want.Config) || differs(old.Unit, want.Unit) ||
 		differs(old.ConfigMode, want.ConfigMode) || differs(old.UnitMode, want.UnitMode) ||
-		differs(old.Enabled, want.Enabled) || differs(old.Started, want.Started)
+		differs(old.Enabled, want.Enabled) || differs(old.Started, want.Started) ||
+		differs(old.Prune, want.Prune)
 	return p.DiffResponse{HasChanges: changes}, nil
 }
 
@@ -436,5 +494,8 @@ func nodeDeleteCommand(id string) string {
 	q := shell.Quote
 	return "load=$(systemctl show -p LoadState --value " + q(id) + ") && " +
 		"{ [ \"$load\" = not-found ] || systemctl disable --now " + q(id) + "; } && " +
-		"rm -f " + q(unitPath(id)) + " " + q(configPath) + " && systemctl daemon-reload"
+		"pl=$(systemctl show -p LoadState --value " + pruneTimer + ") && " +
+		"{ [ \"$pl\" = not-found ] || systemctl disable --now " + pruneTimer + "; } && " +
+		"rm -f " + q(unitPath(id)) + " " + q(configPath) + " " +
+		q(pruneServicePath) + " " + q(pruneTimerPath) + " && systemctl daemon-reload"
 }

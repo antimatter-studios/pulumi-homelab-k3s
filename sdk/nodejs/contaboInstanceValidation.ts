@@ -20,6 +20,16 @@ export class ContaboInstanceValidation extends pulumi.CustomResource {
         return new ContaboInstanceValidation(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing ContaboInstanceValidation resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("homelab-k3s:index:ContaboInstanceValidation", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'homelab-k3s:index:ContaboInstanceValidation';
 
@@ -34,15 +44,15 @@ export class ContaboInstanceValidation extends pulumi.CustomResource {
         return obj['__pulumiType'] === ContaboInstanceValidation.__pulumiType;
     }
 
-    public readonly clientId!: pulumi.Output<string | undefined>;
-    public readonly clientSecret!: pulumi.Output<string | undefined>;
-    public /*out*/ readonly fingerprint!: pulumi.Output<{[key: string]: any} | undefined>;
-    public readonly instanceId!: pulumi.Output<string>;
-    public readonly osImage!: pulumi.Output<string | undefined>;
-    public readonly pass!: pulumi.Output<string | undefined>;
-    public /*out*/ readonly raw!: pulumi.Output<any | undefined>;
-    public /*out*/ readonly resolvedImage!: pulumi.Output<any | undefined>;
-    public readonly user!: pulumi.Output<string | undefined>;
+    declare public readonly clientId: pulumi.Output<string | undefined>;
+    declare public readonly clientSecret: pulumi.Output<string | undefined>;
+    declare public /*out*/ readonly fingerprint: pulumi.Output<{[key: string]: any} | undefined>;
+    declare public readonly instanceId: pulumi.Output<string>;
+    declare public readonly osImage: pulumi.Output<string | undefined>;
+    declare public readonly pass: pulumi.Output<string | undefined>;
+    declare public /*out*/ readonly raw: pulumi.Output<any | undefined>;
+    declare public /*out*/ readonly resolvedImage: pulumi.Output<any | undefined>;
+    declare public readonly user: pulumi.Output<string | undefined>;
 
     /**
      * Create a ContaboInstanceValidation resource with the given unique name, arguments, and options.
@@ -55,25 +65,25 @@ export class ContaboInstanceValidation extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
-            if ((!args || args.clientId === undefined) && !opts.urn) {
+            if (args?.clientId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'clientId'");
             }
-            if ((!args || args.clientSecret === undefined) && !opts.urn) {
+            if (args?.clientSecret === undefined && !opts.urn) {
                 throw new Error("Missing required property 'clientSecret'");
             }
-            if ((!args || args.instanceId === undefined) && !opts.urn) {
+            if (args?.instanceId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            if ((!args || args.pass === undefined) && !opts.urn) {
+            if (args?.pass === undefined && !opts.urn) {
                 throw new Error("Missing required property 'pass'");
             }
-            if ((!args || args.user === undefined) && !opts.urn) {
+            if (args?.user === undefined && !opts.urn) {
                 throw new Error("Missing required property 'user'");
             }
             resourceInputs["clientId"] = args?.clientId ? pulumi.secret(args.clientId) : undefined;
             resourceInputs["clientSecret"] = args?.clientSecret ? pulumi.secret(args.clientSecret) : undefined;
-            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
-            resourceInputs["osImage"] = args ? args.osImage : undefined;
+            resourceInputs["instanceId"] = args?.instanceId;
+            resourceInputs["osImage"] = args?.osImage;
             resourceInputs["pass"] = args?.pass ? pulumi.secret(args.pass) : undefined;
             resourceInputs["user"] = args?.user ? pulumi.secret(args.user) : undefined;
             resourceInputs["fingerprint"] = undefined /*out*/;
@@ -106,7 +116,7 @@ export interface ContaboInstanceValidationArgs {
     clientId: pulumi.Input<string>;
     clientSecret: pulumi.Input<string>;
     instanceId: pulumi.Input<string>;
-    osImage?: pulumi.Input<string>;
+    osImage?: pulumi.Input<string | undefined>;
     pass: pulumi.Input<string>;
     user: pulumi.Input<string>;
 }

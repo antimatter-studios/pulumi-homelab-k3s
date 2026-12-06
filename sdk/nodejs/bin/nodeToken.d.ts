@@ -13,6 +13,13 @@ export declare class NodeToken extends pulumi.CustomResource {
      */
     static get(name: string, id: pulumi.Input<pulumi.ID>, opts?: pulumi.CustomResourceOptions): NodeToken;
     /**
+     * Check whether an existing NodeToken resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean>;
+    /**
      * Returns true if the given object is an instance of NodeToken.  This is designed to work even
      * when multiple copies of the Pulumi SDK have been loaded into the same process.
      */
@@ -33,6 +40,7 @@ export declare class NodeToken extends pulumi.CustomResource {
  * The set of arguments for constructing a NodeToken resource.
  */
 export interface NodeTokenArgs {
-    dataDir?: pulumi.Input<string>;
-    readySeconds?: pulumi.Input<number>;
+    dataDir?: pulumi.Input<string | undefined>;
+    readySeconds?: pulumi.Input<number | undefined>;
 }
+//# sourceMappingURL=nodeToken.d.ts.map

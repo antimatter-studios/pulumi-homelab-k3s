@@ -13,6 +13,13 @@ export declare class ContaboInstanceReinstall extends pulumi.CustomResource {
      */
     static get(name: string, id: pulumi.Input<pulumi.ID>, opts?: pulumi.CustomResourceOptions): ContaboInstanceReinstall;
     /**
+     * Check whether an existing ContaboInstanceReinstall resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean>;
+    /**
      * Returns true if the given object is an instance of ContaboInstanceReinstall.  This is designed to work even
      * when multiple copies of the Pulumi SDK have been loaded into the same process.
      */
@@ -49,16 +56,17 @@ export declare class ContaboInstanceReinstall extends pulumi.CustomResource {
 export interface ContaboInstanceReinstallArgs {
     clientId: pulumi.Input<string>;
     clientSecret: pulumi.Input<string>;
-    defaultUser?: pulumi.Input<string>;
-    drainBeforeReinstall?: pulumi.Input<boolean>;
-    drainTimeoutSeconds?: pulumi.Input<number>;
+    defaultUser?: pulumi.Input<string | undefined>;
+    drainBeforeReinstall?: pulumi.Input<boolean | undefined>;
+    drainTimeoutSeconds?: pulumi.Input<number | undefined>;
     instanceId: pulumi.Input<string>;
-    kubeconfig?: pulumi.Input<string>;
-    nodeName?: pulumi.Input<string>;
+    kubeconfig?: pulumi.Input<string | undefined>;
+    nodeName?: pulumi.Input<string | undefined>;
     osImage: pulumi.Input<string>;
     pass: pulumi.Input<string>;
     reinstallToken: pulumi.Input<string>;
     sshPublicKey: pulumi.Input<string>;
     user: pulumi.Input<string>;
-    userData?: pulumi.Input<string>;
+    userData?: pulumi.Input<string | undefined>;
 }
+//# sourceMappingURL=contaboInstanceReinstall.d.ts.map

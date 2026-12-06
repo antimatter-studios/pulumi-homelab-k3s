@@ -20,6 +20,16 @@ export class K3sDrain extends pulumi.CustomResource {
         return new K3sDrain(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing K3sDrain resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("homelab-k3s:index:K3sDrain", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'homelab-k3s:index:K3sDrain';
 
@@ -34,36 +44,36 @@ export class K3sDrain extends pulumi.CustomResource {
         return obj['__pulumiType'] === K3sDrain.__pulumiType;
     }
 
-    public /*out*/ readonly approvedRelease!: pulumi.Output<string>;
-    public /*out*/ readonly completedAt!: pulumi.Output<string>;
+    declare public /*out*/ readonly approvedRelease: pulumi.Output<string>;
+    declare public /*out*/ readonly completedAt: pulumi.Output<string>;
     /**
      * k3s data directory on the provider host. Defaults to /var/lib/rancher/k3s.
      */
-    public readonly etcdDataDir!: pulumi.Output<string | undefined>;
+    declare public readonly etcdDataDir: pulumi.Output<string | undefined>;
     /**
      * Expected number of embedded etcd voters. At least three are required.
      */
-    public readonly etcdMembers!: pulumi.Output<number>;
+    declare public readonly etcdMembers: pulumi.Output<number>;
     /**
      * k3s executable on the provider host. Defaults to /usr/local/bin/k3s.
      */
-    public readonly k3sPath!: pulumi.Output<string | undefined>;
+    declare public readonly k3sPath: pulumi.Output<string | undefined>;
     /**
      * Kubeconfig on the provider host. Defaults to /etc/rancher/k3s/k3s.yaml.
      */
-    public readonly kubeconfigPath!: pulumi.Output<string | undefined>;
+    declare public readonly kubeconfigPath: pulumi.Output<string | undefined>;
     /**
      * Name of the Kubernetes node to maintain.
      */
-    public readonly nodeName!: pulumi.Output<string>;
+    declare public readonly nodeName: pulumi.Output<string>;
     /**
      * Pinned release that triggers maintenance. The post-upgrade gate waits for this exact kubelet version.
      */
-    public readonly release!: pulumi.Output<string>;
+    declare public readonly release: pulumi.Output<string>;
     /**
      * Deadline in seconds for each health wait and maintenance command. Defaults to 300.
      */
-    public readonly timeoutSeconds!: pulumi.Output<number | undefined>;
+    declare public readonly timeoutSeconds: pulumi.Output<number | undefined>;
 
     /**
      * Create a K3sDrain resource with the given unique name, arguments, and options.
@@ -76,22 +86,22 @@ export class K3sDrain extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
-            if ((!args || args.etcdMembers === undefined) && !opts.urn) {
+            if (args?.etcdMembers === undefined && !opts.urn) {
                 throw new Error("Missing required property 'etcdMembers'");
             }
-            if ((!args || args.nodeName === undefined) && !opts.urn) {
+            if (args?.nodeName === undefined && !opts.urn) {
                 throw new Error("Missing required property 'nodeName'");
             }
-            if ((!args || args.release === undefined) && !opts.urn) {
+            if (args?.release === undefined && !opts.urn) {
                 throw new Error("Missing required property 'release'");
             }
-            resourceInputs["etcdDataDir"] = args ? args.etcdDataDir : undefined;
-            resourceInputs["etcdMembers"] = args ? args.etcdMembers : undefined;
-            resourceInputs["k3sPath"] = args ? args.k3sPath : undefined;
-            resourceInputs["kubeconfigPath"] = args ? args.kubeconfigPath : undefined;
-            resourceInputs["nodeName"] = args ? args.nodeName : undefined;
-            resourceInputs["release"] = args ? args.release : undefined;
-            resourceInputs["timeoutSeconds"] = args ? args.timeoutSeconds : undefined;
+            resourceInputs["etcdDataDir"] = args?.etcdDataDir;
+            resourceInputs["etcdMembers"] = args?.etcdMembers;
+            resourceInputs["k3sPath"] = args?.k3sPath;
+            resourceInputs["kubeconfigPath"] = args?.kubeconfigPath;
+            resourceInputs["nodeName"] = args?.nodeName;
+            resourceInputs["release"] = args?.release;
+            resourceInputs["timeoutSeconds"] = args?.timeoutSeconds;
             resourceInputs["approvedRelease"] = undefined /*out*/;
             resourceInputs["completedAt"] = undefined /*out*/;
         } else {
@@ -121,7 +131,7 @@ export interface K3sDrainArgs {
     /**
      * k3s data directory on the provider host. Defaults to /var/lib/rancher/k3s.
      */
-    etcdDataDir?: pulumi.Input<string>;
+    etcdDataDir?: pulumi.Input<string | undefined>;
     /**
      * Expected number of embedded etcd voters. At least three are required.
      */
@@ -129,11 +139,11 @@ export interface K3sDrainArgs {
     /**
      * k3s executable on the provider host. Defaults to /usr/local/bin/k3s.
      */
-    k3sPath?: pulumi.Input<string>;
+    k3sPath?: pulumi.Input<string | undefined>;
     /**
      * Kubeconfig on the provider host. Defaults to /etc/rancher/k3s/k3s.yaml.
      */
-    kubeconfigPath?: pulumi.Input<string>;
+    kubeconfigPath?: pulumi.Input<string | undefined>;
     /**
      * Name of the Kubernetes node to maintain.
      */
@@ -145,5 +155,5 @@ export interface K3sDrainArgs {
     /**
      * Deadline in seconds for each health wait and maintenance command. Defaults to 300.
      */
-    timeoutSeconds?: pulumi.Input<number>;
+    timeoutSeconds?: pulumi.Input<number | undefined>;
 }

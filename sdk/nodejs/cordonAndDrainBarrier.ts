@@ -20,6 +20,16 @@ export class CordonAndDrainBarrier extends pulumi.CustomResource {
         return new CordonAndDrainBarrier(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing CordonAndDrainBarrier resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("homelab-k3s:index:CordonAndDrainBarrier", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'homelab-k3s:index:CordonAndDrainBarrier';
 
@@ -34,11 +44,11 @@ export class CordonAndDrainBarrier extends pulumi.CustomResource {
         return obj['__pulumiType'] === CordonAndDrainBarrier.__pulumiType;
     }
 
-    public /*out*/ readonly completedAt!: pulumi.Output<string | undefined>;
-    public readonly kubeconfig!: pulumi.Output<string | undefined>;
-    public readonly nodeName!: pulumi.Output<string>;
-    public readonly reinstallToken!: pulumi.Output<string | undefined>;
-    public readonly timeoutSeconds!: pulumi.Output<number | undefined>;
+    declare public /*out*/ readonly completedAt: pulumi.Output<string | undefined>;
+    declare public readonly kubeconfig: pulumi.Output<string | undefined>;
+    declare public readonly nodeName: pulumi.Output<string>;
+    declare public readonly reinstallToken: pulumi.Output<string | undefined>;
+    declare public readonly timeoutSeconds: pulumi.Output<number | undefined>;
 
     /**
      * Create a CordonAndDrainBarrier resource with the given unique name, arguments, and options.
@@ -51,19 +61,19 @@ export class CordonAndDrainBarrier extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
-            if ((!args || args.kubeconfig === undefined) && !opts.urn) {
+            if (args?.kubeconfig === undefined && !opts.urn) {
                 throw new Error("Missing required property 'kubeconfig'");
             }
-            if ((!args || args.nodeName === undefined) && !opts.urn) {
+            if (args?.nodeName === undefined && !opts.urn) {
                 throw new Error("Missing required property 'nodeName'");
             }
-            if ((!args || args.reinstallToken === undefined) && !opts.urn) {
+            if (args?.reinstallToken === undefined && !opts.urn) {
                 throw new Error("Missing required property 'reinstallToken'");
             }
-            resourceInputs["kubeconfig"] = args ? args.kubeconfig : undefined;
-            resourceInputs["nodeName"] = args ? args.nodeName : undefined;
-            resourceInputs["reinstallToken"] = args ? args.reinstallToken : undefined;
-            resourceInputs["timeoutSeconds"] = args ? args.timeoutSeconds : undefined;
+            resourceInputs["kubeconfig"] = args?.kubeconfig;
+            resourceInputs["nodeName"] = args?.nodeName;
+            resourceInputs["reinstallToken"] = args?.reinstallToken;
+            resourceInputs["timeoutSeconds"] = args?.timeoutSeconds;
             resourceInputs["completedAt"] = undefined /*out*/;
         } else {
             resourceInputs["completedAt"] = undefined /*out*/;
@@ -86,5 +96,5 @@ export interface CordonAndDrainBarrierArgs {
     kubeconfig: pulumi.Input<string>;
     nodeName: pulumi.Input<string>;
     reinstallToken: pulumi.Input<string>;
-    timeoutSeconds?: pulumi.Input<number>;
+    timeoutSeconds?: pulumi.Input<number | undefined>;
 }

@@ -92,6 +92,12 @@ func (K3sDrainState) ElementType() reflect.Type {
 	return reflect.TypeOf((*k3sDrainState)(nil)).Elem()
 }
 
+// K3sDrainExists checks whether an existing K3sDrain resource with the given ID exists.
+func K3sDrainExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *K3sDrainState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("homelab-k3s:index:K3sDrain", id, state, "", opts...)
+}
+
 type k3sDrainArgs struct {
 	// k3s data directory on the provider host. Defaults to /var/lib/rancher/k3s.
 	EtcdDataDir *string `pulumi:"etcdDataDir"`

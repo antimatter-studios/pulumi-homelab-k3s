@@ -8,7 +8,7 @@ import * as outputs from "../types/output";
 export namespace provider {
     export interface JumpArgs {
         address: pulumi.Input<string>;
-        hostKeys?: pulumi.Input<pulumi.Input<string>[]>;
+        hostKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         port: pulumi.Input<number>;
         user: pulumi.Input<string>;
     }

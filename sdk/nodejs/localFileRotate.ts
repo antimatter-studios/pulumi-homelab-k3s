@@ -20,6 +20,16 @@ export class LocalFileRotate extends pulumi.CustomResource {
         return new LocalFileRotate(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing LocalFileRotate resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("homelab-k3s:index:LocalFileRotate", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'homelab-k3s:index:LocalFileRotate';
 
@@ -34,9 +44,9 @@ export class LocalFileRotate extends pulumi.CustomResource {
         return obj['__pulumiType'] === LocalFileRotate.__pulumiType;
     }
 
-    public readonly path!: pulumi.Output<string>;
-    public /*out*/ readonly rotatedAt!: pulumi.Output<string | undefined>;
-    public /*out*/ readonly rotatedTo!: pulumi.Output<string | undefined>;
+    declare public readonly path: pulumi.Output<string>;
+    declare public /*out*/ readonly rotatedAt: pulumi.Output<string | undefined>;
+    declare public /*out*/ readonly rotatedTo: pulumi.Output<string | undefined>;
 
     /**
      * Create a LocalFileRotate resource with the given unique name, arguments, and options.
@@ -49,10 +59,10 @@ export class LocalFileRotate extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
-            if ((!args || args.path === undefined) && !opts.urn) {
+            if (args?.path === undefined && !opts.urn) {
                 throw new Error("Missing required property 'path'");
             }
-            resourceInputs["path"] = args ? args.path : undefined;
+            resourceInputs["path"] = args?.path;
             resourceInputs["rotatedAt"] = undefined /*out*/;
             resourceInputs["rotatedTo"] = undefined /*out*/;
         } else {

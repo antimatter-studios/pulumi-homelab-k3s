@@ -58,65 +58,66 @@ export interface ProviderArgs {
     /**
      * Address of the managed machine. Required.
      */
-    address?: pulumi.Input<string>;
+    address?: pulumi.Input<string | undefined>;
     /**
      * Path of the ssh agent socket. Exactly one of agentSocket and agentSocketEnv is required.
      */
-    agentSocket?: pulumi.Input<string>;
+    agentSocket?: pulumi.Input<string | undefined>;
     /**
      * Name of the environment variable holding the agent socket path, e.g. CHORE_AGENT_SOCK.
      */
-    agentSocketEnv?: pulumi.Input<string>;
-    contaboClientId?: pulumi.Input<string>;
-    contaboClientSecret?: pulumi.Input<string>;
-    contaboPass?: pulumi.Input<string>;
-    contaboUser?: pulumi.Input<string>;
+    agentSocketEnv?: pulumi.Input<string | undefined>;
+    contaboClientId?: pulumi.Input<string | undefined>;
+    contaboClientSecret?: pulumi.Input<string | undefined>;
+    contaboPass?: pulumi.Input<string | undefined>;
+    contaboUser?: pulumi.Input<string | undefined>;
     /**
      * How commands become root: "sudo" (sudo -n), "none" (already root) or "sudo-password" (sudo -S with sudoPassword). Required.
      */
-    escalation?: pulumi.Input<string>;
+    escalation?: pulumi.Input<string | undefined>;
     /**
      * Pinned host keys of the machine. Exactly one of hostKeys and hostKeysFile is required.
      */
-    hostKeys?: pulumi.Input<pulumi.Input<string>[]>;
+    hostKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Project file holding the machine's host keys, in known_hosts format.
      */
-    hostKeysFile?: pulumi.Input<string>;
+    hostKeysFile?: pulumi.Input<string | undefined>;
     /**
      * Optional explicit private key to authenticate with.
      */
-    identity?: pulumi.Input<string>;
+    identity?: pulumi.Input<string | undefined>;
     /**
      * Hops to go through, in order, each with its own address, port, user and pinned host keys.
      */
-    jumps?: pulumi.Input<pulumi.Input<inputs.provider.JumpArgs>[]>;
+    jumps?: pulumi.Input<pulumi.Input<inputs.provider.JumpArgs>[] | undefined>;
     /**
      * ssh port of the managed machine. Required.
      */
-    port?: pulumi.Input<number>;
+    port?: pulumi.Input<number | undefined>;
     /**
      * Whether the default key files (~/.ssh/id_*) may be read. Required.
      */
-    readDefaultKeys?: pulumi.Input<boolean>;
+    readDefaultKeys?: pulumi.Input<boolean | undefined>;
     /**
      * Whether ~/.ssh/known_hosts may be read. Required.
      */
-    readKnownHosts?: pulumi.Input<boolean>;
+    readKnownHosts?: pulumi.Input<boolean | undefined>;
     /**
      * Whether ~/.ssh/config may be read. Required.
      */
-    readSshConfig?: pulumi.Input<boolean>;
+    readSshConfig?: pulumi.Input<boolean | undefined>;
     /**
      * Whether an unknown or changed host key is refused. Required.
      */
-    strictHostKeyChecking?: pulumi.Input<boolean>;
+    strictHostKeyChecking?: pulumi.Input<boolean | undefined>;
     /**
      * The sudo password, required when escalation is "sudo-password" and refused otherwise.
      */
-    sudoPassword?: pulumi.Input<string>;
+    sudoPassword?: pulumi.Input<string | undefined>;
     /**
      * User to connect as. Required.
      */
-    user?: pulumi.Input<string>;
+    user?: pulumi.Input<string | undefined>;
 }
+//# sourceMappingURL=provider.d.ts.map

@@ -73,6 +73,12 @@ func (KubeconfigState) ElementType() reflect.Type {
 	return reflect.TypeOf((*kubeconfigState)(nil)).Elem()
 }
 
+// KubeconfigExists checks whether an existing Kubeconfig resource with the given ID exists.
+func KubeconfigExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *KubeconfigState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("homelab-k3s:index:Kubeconfig", id, state, "", opts...)
+}
+
 type kubeconfigArgs struct {
 	ReadySeconds *float64 `pulumi:"readySeconds"`
 	Server       string   `pulumi:"server"`

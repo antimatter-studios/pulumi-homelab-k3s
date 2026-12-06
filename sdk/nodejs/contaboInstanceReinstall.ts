@@ -20,6 +20,16 @@ export class ContaboInstanceReinstall extends pulumi.CustomResource {
         return new ContaboInstanceReinstall(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing ContaboInstanceReinstall resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("homelab-k3s:index:ContaboInstanceReinstall", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'homelab-k3s:index:ContaboInstanceReinstall';
 
@@ -34,23 +44,23 @@ export class ContaboInstanceReinstall extends pulumi.CustomResource {
         return obj['__pulumiType'] === ContaboInstanceReinstall.__pulumiType;
     }
 
-    public readonly clientId!: pulumi.Output<string | undefined>;
-    public readonly clientSecret!: pulumi.Output<string | undefined>;
-    public readonly defaultUser!: pulumi.Output<string | undefined>;
-    public readonly drainBeforeReinstall!: pulumi.Output<boolean | undefined>;
-    public readonly drainTimeoutSeconds!: pulumi.Output<number | undefined>;
-    public /*out*/ readonly imageId!: pulumi.Output<string | undefined>;
-    public readonly instanceId!: pulumi.Output<string>;
-    public readonly kubeconfig!: pulumi.Output<string | undefined>;
-    public readonly nodeName!: pulumi.Output<string | undefined>;
-    public readonly osImage!: pulumi.Output<string | undefined>;
-    public readonly pass!: pulumi.Output<string | undefined>;
-    public readonly reinstallToken!: pulumi.Output<string>;
-    public /*out*/ readonly reinstalledAt!: pulumi.Output<string | undefined>;
-    public /*out*/ readonly sshKeySecretId!: pulumi.Output<number | undefined>;
-    public readonly sshPublicKey!: pulumi.Output<string | undefined>;
-    public readonly user!: pulumi.Output<string | undefined>;
-    public readonly userData!: pulumi.Output<string | undefined>;
+    declare public readonly clientId: pulumi.Output<string | undefined>;
+    declare public readonly clientSecret: pulumi.Output<string | undefined>;
+    declare public readonly defaultUser: pulumi.Output<string | undefined>;
+    declare public readonly drainBeforeReinstall: pulumi.Output<boolean | undefined>;
+    declare public readonly drainTimeoutSeconds: pulumi.Output<number | undefined>;
+    declare public /*out*/ readonly imageId: pulumi.Output<string | undefined>;
+    declare public readonly instanceId: pulumi.Output<string>;
+    declare public readonly kubeconfig: pulumi.Output<string | undefined>;
+    declare public readonly nodeName: pulumi.Output<string | undefined>;
+    declare public readonly osImage: pulumi.Output<string | undefined>;
+    declare public readonly pass: pulumi.Output<string | undefined>;
+    declare public readonly reinstallToken: pulumi.Output<string>;
+    declare public /*out*/ readonly reinstalledAt: pulumi.Output<string | undefined>;
+    declare public /*out*/ readonly sshKeySecretId: pulumi.Output<number | undefined>;
+    declare public readonly sshPublicKey: pulumi.Output<string | undefined>;
+    declare public readonly user: pulumi.Output<string | undefined>;
+    declare public readonly userData: pulumi.Output<string | undefined>;
 
     /**
      * Create a ContaboInstanceReinstall resource with the given unique name, arguments, and options.
@@ -63,42 +73,42 @@ export class ContaboInstanceReinstall extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
-            if ((!args || args.clientId === undefined) && !opts.urn) {
+            if (args?.clientId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'clientId'");
             }
-            if ((!args || args.clientSecret === undefined) && !opts.urn) {
+            if (args?.clientSecret === undefined && !opts.urn) {
                 throw new Error("Missing required property 'clientSecret'");
             }
-            if ((!args || args.instanceId === undefined) && !opts.urn) {
+            if (args?.instanceId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            if ((!args || args.osImage === undefined) && !opts.urn) {
+            if (args?.osImage === undefined && !opts.urn) {
                 throw new Error("Missing required property 'osImage'");
             }
-            if ((!args || args.pass === undefined) && !opts.urn) {
+            if (args?.pass === undefined && !opts.urn) {
                 throw new Error("Missing required property 'pass'");
             }
-            if ((!args || args.reinstallToken === undefined) && !opts.urn) {
+            if (args?.reinstallToken === undefined && !opts.urn) {
                 throw new Error("Missing required property 'reinstallToken'");
             }
-            if ((!args || args.sshPublicKey === undefined) && !opts.urn) {
+            if (args?.sshPublicKey === undefined && !opts.urn) {
                 throw new Error("Missing required property 'sshPublicKey'");
             }
-            if ((!args || args.user === undefined) && !opts.urn) {
+            if (args?.user === undefined && !opts.urn) {
                 throw new Error("Missing required property 'user'");
             }
             resourceInputs["clientId"] = args?.clientId ? pulumi.secret(args.clientId) : undefined;
             resourceInputs["clientSecret"] = args?.clientSecret ? pulumi.secret(args.clientSecret) : undefined;
-            resourceInputs["defaultUser"] = args ? args.defaultUser : undefined;
-            resourceInputs["drainBeforeReinstall"] = args ? args.drainBeforeReinstall : undefined;
-            resourceInputs["drainTimeoutSeconds"] = args ? args.drainTimeoutSeconds : undefined;
-            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
-            resourceInputs["kubeconfig"] = args ? args.kubeconfig : undefined;
-            resourceInputs["nodeName"] = args ? args.nodeName : undefined;
-            resourceInputs["osImage"] = args ? args.osImage : undefined;
+            resourceInputs["defaultUser"] = args?.defaultUser;
+            resourceInputs["drainBeforeReinstall"] = args?.drainBeforeReinstall;
+            resourceInputs["drainTimeoutSeconds"] = args?.drainTimeoutSeconds;
+            resourceInputs["instanceId"] = args?.instanceId;
+            resourceInputs["kubeconfig"] = args?.kubeconfig;
+            resourceInputs["nodeName"] = args?.nodeName;
+            resourceInputs["osImage"] = args?.osImage;
             resourceInputs["pass"] = args?.pass ? pulumi.secret(args.pass) : undefined;
-            resourceInputs["reinstallToken"] = args ? args.reinstallToken : undefined;
-            resourceInputs["sshPublicKey"] = args ? args.sshPublicKey : undefined;
+            resourceInputs["reinstallToken"] = args?.reinstallToken;
+            resourceInputs["sshPublicKey"] = args?.sshPublicKey;
             resourceInputs["user"] = args?.user ? pulumi.secret(args.user) : undefined;
             resourceInputs["userData"] = args?.userData ? pulumi.secret(args.userData) : undefined;
             resourceInputs["imageId"] = undefined /*out*/;
@@ -138,16 +148,16 @@ export class ContaboInstanceReinstall extends pulumi.CustomResource {
 export interface ContaboInstanceReinstallArgs {
     clientId: pulumi.Input<string>;
     clientSecret: pulumi.Input<string>;
-    defaultUser?: pulumi.Input<string>;
-    drainBeforeReinstall?: pulumi.Input<boolean>;
-    drainTimeoutSeconds?: pulumi.Input<number>;
+    defaultUser?: pulumi.Input<string | undefined>;
+    drainBeforeReinstall?: pulumi.Input<boolean | undefined>;
+    drainTimeoutSeconds?: pulumi.Input<number | undefined>;
     instanceId: pulumi.Input<string>;
-    kubeconfig?: pulumi.Input<string>;
-    nodeName?: pulumi.Input<string>;
+    kubeconfig?: pulumi.Input<string | undefined>;
+    nodeName?: pulumi.Input<string | undefined>;
     osImage: pulumi.Input<string>;
     pass: pulumi.Input<string>;
     reinstallToken: pulumi.Input<string>;
     sshPublicKey: pulumi.Input<string>;
     user: pulumi.Input<string>;
-    userData?: pulumi.Input<string>;
+    userData?: pulumi.Input<string | undefined>;
 }

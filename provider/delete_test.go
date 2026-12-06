@@ -36,8 +36,8 @@ func runDelete(t *testing.T, typ, id string, props property.Map) []string {
 
 func TestNodeDeleteCommands(t *testing.T) {
 	for _, tc := range []struct{ typ, id, want string }{
-		{"K3sServer", serverService, "load=$(systemctl show -p LoadState --value 'k3s') && { [ \"$load\" = not-found ] || systemctl disable --now 'k3s'; } && rm -f '/etc/systemd/system/k3s.service' '/etc/rancher/k3s/config.yaml' && systemctl daemon-reload"},
-		{"K3sAgent", agentService, "load=$(systemctl show -p LoadState --value 'k3s-agent') && { [ \"$load\" = not-found ] || systemctl disable --now 'k3s-agent'; } && rm -f '/etc/systemd/system/k3s-agent.service' '/etc/rancher/k3s/config.yaml' && systemctl daemon-reload"},
+		{"K3sServer", serverService, "load=$(systemctl show -p LoadState --value 'k3s') && { [ \"$load\" = not-found ] || systemctl disable --now 'k3s'; } && pl=$(systemctl show -p LoadState --value k3s-image-prune.timer) && { [ \"$pl\" = not-found ] || systemctl disable --now k3s-image-prune.timer; } && rm -f '/etc/systemd/system/k3s.service' '/etc/rancher/k3s/config.yaml' '/etc/systemd/system/k3s-image-prune.service' '/etc/systemd/system/k3s-image-prune.timer' && systemctl daemon-reload"},
+		{"K3sAgent", agentService, "load=$(systemctl show -p LoadState --value 'k3s-agent') && { [ \"$load\" = not-found ] || systemctl disable --now 'k3s-agent'; } && pl=$(systemctl show -p LoadState --value k3s-image-prune.timer) && { [ \"$pl\" = not-found ] || systemctl disable --now k3s-image-prune.timer; } && rm -f '/etc/systemd/system/k3s-agent.service' '/etc/rancher/k3s/config.yaml' '/etc/systemd/system/k3s-image-prune.service' '/etc/systemd/system/k3s-image-prune.timer' && systemctl daemon-reload"},
 	} {
 		for _, dir := range []string{defaultDataDir, customDataDir} {
 			t.Run(tc.typ+dir, func(t *testing.T) {

@@ -20,6 +20,16 @@ export class K3sAgent extends pulumi.CustomResource {
         return new K3sAgent(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing K3sAgent resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("homelab-k3s:index:K3sAgent", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'homelab-k3s:index:K3sAgent';
 
@@ -34,13 +44,14 @@ export class K3sAgent extends pulumi.CustomResource {
         return obj['__pulumiType'] === K3sAgent.__pulumiType;
     }
 
-    public /*out*/ readonly config!: pulumi.Output<string>;
-    public /*out*/ readonly configMode!: pulumi.Output<string>;
-    public readonly enabled!: pulumi.Output<boolean>;
-    public readonly started!: pulumi.Output<boolean>;
-    public /*out*/ readonly unit!: pulumi.Output<string>;
-    public /*out*/ readonly unitMode!: pulumi.Output<string>;
-    public /*out*/ readonly written!: pulumi.Output<boolean | undefined>;
+    declare public /*out*/ readonly config: pulumi.Output<string>;
+    declare public /*out*/ readonly configMode: pulumi.Output<string>;
+    declare public readonly enabled: pulumi.Output<boolean>;
+    declare public readonly prune: pulumi.Output<boolean | undefined>;
+    declare public readonly started: pulumi.Output<boolean>;
+    declare public /*out*/ readonly unit: pulumi.Output<string>;
+    declare public /*out*/ readonly unitMode: pulumi.Output<string>;
+    declare public /*out*/ readonly written: pulumi.Output<boolean | undefined>;
 
     /**
      * Create a K3sAgent resource with the given unique name, arguments, and options.
@@ -53,24 +64,25 @@ export class K3sAgent extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
-            if ((!args || args.server === undefined) && !opts.urn) {
+            if (args?.server === undefined && !opts.urn) {
                 throw new Error("Missing required property 'server'");
             }
-            if ((!args || args.token === undefined) && !opts.urn) {
+            if (args?.token === undefined && !opts.urn) {
                 throw new Error("Missing required property 'token'");
             }
-            resourceInputs["binary"] = args ? args.binary : undefined;
-            resourceInputs["dataDir"] = args ? args.dataDir : undefined;
-            resourceInputs["enabled"] = args ? args.enabled : undefined;
-            resourceInputs["extra"] = args ? args.extra : undefined;
-            resourceInputs["kubeletArg"] = args ? args.kubeletArg : undefined;
-            resourceInputs["nodeLabel"] = args ? args.nodeLabel : undefined;
-            resourceInputs["nodeName"] = args ? args.nodeName : undefined;
-            resourceInputs["nodeTaint"] = args ? args.nodeTaint : undefined;
-            resourceInputs["requiresMount"] = args ? args.requiresMount : undefined;
-            resourceInputs["server"] = args ? args.server : undefined;
-            resourceInputs["snapshotter"] = args ? args.snapshotter : undefined;
-            resourceInputs["started"] = args ? args.started : undefined;
+            resourceInputs["binary"] = args?.binary;
+            resourceInputs["dataDir"] = args?.dataDir;
+            resourceInputs["enabled"] = args?.enabled;
+            resourceInputs["extra"] = args?.extra;
+            resourceInputs["kubeletArg"] = args?.kubeletArg;
+            resourceInputs["nodeLabel"] = args?.nodeLabel;
+            resourceInputs["nodeName"] = args?.nodeName;
+            resourceInputs["nodeTaint"] = args?.nodeTaint;
+            resourceInputs["prune"] = args?.prune;
+            resourceInputs["requiresMount"] = args?.requiresMount;
+            resourceInputs["server"] = args?.server;
+            resourceInputs["snapshotter"] = args?.snapshotter;
+            resourceInputs["started"] = args?.started;
             resourceInputs["token"] = args?.token ? pulumi.secret(args.token) : undefined;
             resourceInputs["config"] = undefined /*out*/;
             resourceInputs["configMode"] = undefined /*out*/;
@@ -81,6 +93,7 @@ export class K3sAgent extends pulumi.CustomResource {
             resourceInputs["config"] = undefined /*out*/;
             resourceInputs["configMode"] = undefined /*out*/;
             resourceInputs["enabled"] = undefined /*out*/;
+            resourceInputs["prune"] = undefined /*out*/;
             resourceInputs["started"] = undefined /*out*/;
             resourceInputs["unit"] = undefined /*out*/;
             resourceInputs["unitMode"] = undefined /*out*/;
@@ -99,17 +112,18 @@ export class K3sAgent extends pulumi.CustomResource {
  * The set of arguments for constructing a K3sAgent resource.
  */
 export interface K3sAgentArgs {
-    binary?: pulumi.Input<string>;
-    dataDir?: pulumi.Input<string>;
-    enabled?: pulumi.Input<boolean>;
-    extra?: pulumi.Input<{[key: string]: any}>;
-    kubeletArg?: pulumi.Input<pulumi.Input<string>[]>;
-    nodeLabel?: pulumi.Input<pulumi.Input<string>[]>;
-    nodeName?: pulumi.Input<string>;
-    nodeTaint?: pulumi.Input<pulumi.Input<string>[]>;
-    requiresMount?: pulumi.Input<string>;
+    binary?: pulumi.Input<string | undefined>;
+    dataDir?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    extra?: pulumi.Input<{[key: string]: any} | undefined>;
+    kubeletArg?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    nodeLabel?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    nodeName?: pulumi.Input<string | undefined>;
+    nodeTaint?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    prune?: pulumi.Input<boolean | undefined>;
+    requiresMount?: pulumi.Input<string | undefined>;
     server: pulumi.Input<string>;
-    snapshotter?: pulumi.Input<string>;
-    started?: pulumi.Input<boolean>;
+    snapshotter?: pulumi.Input<string | undefined>;
+    started?: pulumi.Input<boolean | undefined>;
     token: pulumi.Input<string>;
 }

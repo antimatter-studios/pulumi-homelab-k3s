@@ -20,6 +20,16 @@ export class Kubeconfig extends pulumi.CustomResource {
         return new Kubeconfig(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Kubeconfig resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("homelab-k3s:index:Kubeconfig", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'homelab-k3s:index:Kubeconfig';
 
@@ -34,9 +44,9 @@ export class Kubeconfig extends pulumi.CustomResource {
         return obj['__pulumiType'] === Kubeconfig.__pulumiType;
     }
 
-    public /*out*/ readonly config!: pulumi.Output<string>;
-    public readonly readySeconds!: pulumi.Output<number | undefined>;
-    public readonly server!: pulumi.Output<string | undefined>;
+    declare public /*out*/ readonly config: pulumi.Output<string>;
+    declare public readonly readySeconds: pulumi.Output<number | undefined>;
+    declare public readonly server: pulumi.Output<string | undefined>;
 
     /**
      * Create a Kubeconfig resource with the given unique name, arguments, and options.
@@ -49,11 +59,11 @@ export class Kubeconfig extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
-            if ((!args || args.server === undefined) && !opts.urn) {
+            if (args?.server === undefined && !opts.urn) {
                 throw new Error("Missing required property 'server'");
             }
-            resourceInputs["readySeconds"] = args ? args.readySeconds : undefined;
-            resourceInputs["server"] = args ? args.server : undefined;
+            resourceInputs["readySeconds"] = args?.readySeconds;
+            resourceInputs["server"] = args?.server;
             resourceInputs["config"] = undefined /*out*/;
         } else {
             resourceInputs["config"] = undefined /*out*/;
@@ -73,6 +83,6 @@ export class Kubeconfig extends pulumi.CustomResource {
  * The set of arguments for constructing a Kubeconfig resource.
  */
 export interface KubeconfigArgs {
-    readySeconds?: pulumi.Input<number>;
+    readySeconds?: pulumi.Input<number | undefined>;
     server: pulumi.Input<string>;
 }

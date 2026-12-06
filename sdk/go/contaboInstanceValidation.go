@@ -106,6 +106,12 @@ func (ContaboInstanceValidationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*contaboInstanceValidationState)(nil)).Elem()
 }
 
+// ContaboInstanceValidationExists checks whether an existing ContaboInstanceValidation resource with the given ID exists.
+func ContaboInstanceValidationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ContaboInstanceValidationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("homelab-k3s:index:ContaboInstanceValidation", id, state, "", opts...)
+}
+
 type contaboInstanceValidationArgs struct {
 	ClientId     string  `pulumi:"clientId"`
 	ClientSecret string  `pulumi:"clientSecret"`

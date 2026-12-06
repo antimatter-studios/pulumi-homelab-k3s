@@ -6,3 +6,4 @@ export declare namespace provider {
         user: string;
     }
 }
+//# sourceMappingURL=output.d.ts.map

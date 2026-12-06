@@ -68,6 +68,12 @@ func (LocalFileDeleteState) ElementType() reflect.Type {
 	return reflect.TypeOf((*localFileDeleteState)(nil)).Elem()
 }
 
+// LocalFileDeleteExists checks whether an existing LocalFileDelete resource with the given ID exists.
+func LocalFileDeleteExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LocalFileDeleteState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("homelab-k3s:index:LocalFileDelete", id, state, "", opts...)
+}
+
 type localFileDeleteArgs struct {
 	Path string `pulumi:"path"`
 }

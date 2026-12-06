@@ -20,6 +20,16 @@ export class LocalFileDelete extends pulumi.CustomResource {
         return new LocalFileDelete(name, undefined as any, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing LocalFileDelete resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("homelab-k3s:index:LocalFileDelete", id, {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'homelab-k3s:index:LocalFileDelete';
 
@@ -34,8 +44,8 @@ export class LocalFileDelete extends pulumi.CustomResource {
         return obj['__pulumiType'] === LocalFileDelete.__pulumiType;
     }
 
-    public /*out*/ readonly deletedAt!: pulumi.Output<string | undefined>;
-    public readonly path!: pulumi.Output<string>;
+    declare public /*out*/ readonly deletedAt: pulumi.Output<string | undefined>;
+    declare public readonly path: pulumi.Output<string>;
 
     /**
      * Create a LocalFileDelete resource with the given unique name, arguments, and options.
@@ -48,10 +58,10 @@ export class LocalFileDelete extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
-            if ((!args || args.path === undefined) && !opts.urn) {
+            if (args?.path === undefined && !opts.urn) {
                 throw new Error("Missing required property 'path'");
             }
-            resourceInputs["path"] = args ? args.path : undefined;
+            resourceInputs["path"] = args?.path;
             resourceInputs["deletedAt"] = undefined /*out*/;
         } else {
             resourceInputs["deletedAt"] = undefined /*out*/;
